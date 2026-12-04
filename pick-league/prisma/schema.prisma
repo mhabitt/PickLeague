@@ -46,6 +46,7 @@ model Competition {
 
   matches Match[]
 
+  @@unique([name, season])
   @@map("competitions")
 }
 

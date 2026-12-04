@@ -1,0 +1,3 @@
+# Changelog
+
+## [MINOR] Initialize repository

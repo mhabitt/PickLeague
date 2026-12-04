@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  username      String   @unique
+  passwordHash  String?
+  googleId      String?  @unique
+  avatarUrl     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  predictions   Prediction[]
+  ownedLeagues  League[]       @relation("LeagueOwner")
+  memberships   LeagueMember[]
+
+  @@map("users")
+}
+
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  shortName String   @db.VarChar(5)
+  logoUrl   String?
+  createdAt DateTime @default(now())
+
+  homeMatches Match[] @relation("HomeTeam")
+  awayMatches Match[] @relation("AwayTeam")
+
+  @@map("teams")
+}
+
+model Competition {
+  id        String   @id @default(cuid())
+  name      String
+  country   String?
+  season    String
+  createdAt DateTime @default(now())
+
+  matches Match[]
+
+  @@map("competitions")
+}
+
+model Match {
+  id            String      @id @default(cuid())
+  competitionId String
+  homeTeamId    String
+  awayTeamId    String
+  scheduledAt   DateTime
+  status        MatchStatus @default(SCHEDULED)
+  homeScore     Int?
+  awayScore     Int?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  competition Competition @relation(fields: [competitionId], references: [id])
+  homeTeam    Team        @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam    Team        @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  predictions Prediction[]
+
+  @@map("matches")
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  FINISHED
+  CANCELLED
+}
+
+model Prediction {
+  id              String          @id @default(cuid())
+  userId          String
+  matchId         String
+  predictedHome   Int
+  predictedAway   Int
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id])
+  match           Match           @relation(fields: [matchId], references: [id])
+  score           PredictionScore?
+
+  @@unique([userId, matchId])
+  @@map("predictions")
+}
+
+model PredictionScore {
+  id           String     @id @default(cuid())
+  predictionId String     @unique
+  points       Int
+  reason       ScoreReason
+  calculatedAt DateTime   @default(now())
+
+  prediction   Prediction @relation(fields: [predictionId], references: [id])
+
+  @@map("prediction_scores")
+}
+
+enum ScoreReason {
+  EXACT_SCORE       // 5 pts
+  CORRECT_OUTCOME   // 3 pts
+  PARTIAL_SCORE     // 1 pt
+  WRONG             // 0 pts
+}
+
+model League {
+  id          String   @id @default(cuid())
+  name        String
+  ownerId     String
+  inviteCode  String   @unique @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner       User           @relation("LeagueOwner", fields: [ownerId], references: [id])
+  members     LeagueMember[]
+
+  @@map("leagues")
+}
+
+model LeagueMember {
+  id       String   @id @default(cuid())
+  leagueId String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  league   League @relation(fields: [leagueId], references: [id])
+  user     User   @relation(fields: [userId], references: [id])
+
+  @@unique([leagueId, userId])
+  @@map("league_members")
+}

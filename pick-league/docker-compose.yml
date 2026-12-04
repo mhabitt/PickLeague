@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pick-league-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pickleague
+      POSTGRES_PASSWORD: pickleague
+      POSTGRES_DB: pickleague
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

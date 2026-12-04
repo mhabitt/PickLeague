@@ -1,25 +1,21 @@
 import { PrismaClient } from '@prisma/client';
+import { COMPETITIONS } from '../src/competitions/competitions.constants';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const competitions = [
-    { name: 'Premier League', country: 'England', season: '2024/25' },
-    { name: 'LaLiga',         country: 'Spain',   season: '2024/25' },
-    { name: 'Serie A',        country: 'Italy',   season: '2024/25' },
-    { name: 'Ligue 1',        country: 'France',  season: '2024/25' },
-    { name: 'Bundesliga',     country: 'Germany', season: '2024/25' },
-  ];
+  let created = 0;
 
-  for (const data of competitions) {
-    await prisma.competition.upsert({
-      where: { name_season: { name: data.name, season: data.season } },
+  for (const comp of COMPETITIONS) {
+    const result = await prisma.competition.upsert({
+      where: { name_season: { name: comp.name, season: comp.season } },
       update: {},
-      create: data,
+      create: comp,
     });
+    if (result) created++;
   }
 
-  console.log('Seeded 5 competitions.');
+  console.log(`Seed complete. Processed ${created} competition(s).`);
 }
 
 main()

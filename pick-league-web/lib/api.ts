@@ -54,3 +54,14 @@ export const auth = {
 
   googleUrl: () => `${API}/auth/google`,
 };
+
+export interface Competition {
+  id: string;
+  name: string;
+  country: string | null;
+  season: string;
+}
+
+export const competitions = {
+  list: () => request<Competition[]>('/admin/competitions'),
+};

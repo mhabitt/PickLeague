@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from 'react';
 import { auth, saveToken } from '@/lib/api';
-import Spinner from '@/components/Spinner';
+import Button from '@/components/Button';
 import ErrorMessage from '@/components/ErrorMessage';
 
 type Mode = 'login' | 'register';
@@ -96,13 +96,13 @@ export default function AuthForm({ onSuccess }: Props) {
 
         {error && <ErrorMessage message={error} />}
 
-        <button
+        <Button
           type="submit"
-          disabled={loading}
-          className="w-full py-2 rounded-md bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm transition-colors disabled:opacity-50"
+          loading={loading}
+          className="w-full py-2 rounded-md bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm"
         >
-          {loading ? <span className="flex justify-center"><Spinner className="w-4 h-4" /></span> : mode === 'login' ? 'Sign in' : 'Create account'}
-        </button>
+          {mode === 'login' ? 'Sign in' : 'Create account'}
+        </Button>
 
         <div className="relative flex items-center gap-3 my-1">
           <div className="flex-1 h-px bg-zinc-700" />

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import AuthForm from '@/components/AuthForm';
+import CompetitionsList from '@/components/CompetitionsList';
 import { auth, clearToken } from '@/lib/api';
 
 interface User {
@@ -78,17 +79,19 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
         </div>
       </nav>
 
-      <div className="max-w-4xl mx-auto px-6 py-16 text-center">
-        <h2 className="text-2xl font-semibold mb-2">Welcome, {user.username}! 👋</h2>
-        <p className="text-zinc-400">
-          Your dashboard is coming soon. Matches, predictions, and leagues will appear here.
-        </p>
+      <div className="max-w-4xl mx-auto px-6 py-12">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl font-semibold">Welcome, {user.username}! 👋</h2>
+          <p className="text-zinc-400 mt-1 text-sm">
+            Matches, predictions, and leagues are coming soon.
+          </p>
+        </div>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
           {[
             { label: 'Upcoming matches', value: '—', icon: '⚽' },
             { label: 'Your predictions', value: '—', icon: '🎯' },
-            { label: 'Leagues', value: '—', icon: '🏆' },
+            { label: 'Your leagues', value: '—', icon: '🏆' },
           ].map((card) => (
             <div
               key={card.label}
@@ -99,6 +102,13 @@ function Dashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
               <div className="text-sm text-zinc-500 mt-1">{card.label}</div>
             </div>
           ))}
+        </div>
+
+        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+          <h3 className="text-sm font-semibold text-zinc-400 uppercase tracking-wider mb-4">
+            Available competitions
+          </h3>
+          <CompetitionsList />
         </div>
       </div>
     </main>

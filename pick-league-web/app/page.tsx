@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import AuthForm from '@/components/AuthForm';
 import CompetitionsList from '@/components/CompetitionsList';
+import Spinner from '@/components/Spinner';
 import { auth, clearToken } from '@/lib/api';
 
 interface User {
@@ -32,7 +33,7 @@ export default function Home() {
   if (checking) {
     return (
       <main className="min-h-screen bg-zinc-950 flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+        <Spinner />
       </main>
     );
   }

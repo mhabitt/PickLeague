@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { competitions, Competition } from '@/lib/api';
+import Spinner from '@/components/Spinner';
+import ErrorMessage from '@/components/ErrorMessage';
 
 const FLAG: Record<string, string> = {
   England: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
@@ -27,13 +29,13 @@ export default function CompetitionsList() {
   if (loading) {
     return (
       <div className="flex justify-center py-8">
-        <div className="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+        <Spinner />
       </div>
     );
   }
 
   if (error) {
-    return <p className="text-red-400 text-sm text-center py-4">{error}</p>;
+    return <ErrorMessage message={error} />;
   }
 
   return (

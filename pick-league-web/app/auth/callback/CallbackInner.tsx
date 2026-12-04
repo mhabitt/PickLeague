@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { saveToken } from '@/lib/api';
+import Spinner from '@/components/Spinner';
 
 export default function CallbackInner() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function CallbackInner() {
 
   return (
     <main className="min-h-screen bg-zinc-950 flex items-center justify-center">
-      <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+      <Spinner />
     </main>
   );
 }
